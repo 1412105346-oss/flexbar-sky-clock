@@ -17,4 +17,6 @@ jobs:
           cd local.sky.clock.plugin
           zip -qr ../local.sky.clock.flexplugin manifest.json backend resources ui
           cd ..
-          gh release create v1.1.1 local.sky.clock.flexplugin --target "$GITHUB_SHA" --title "v1.1.1" --notes "macOS · 在 FlexDesigner 按键库中导入下方 .flexplugin 文件。安装教程和效果图见仓库首页。"
+          node --check local.sky.clock.plugin/backend/plugin.cjs
+          echo "5d5ff5ee22ec09b1d077d29f7fe8959be00fd122244c3d606b78fb69d84c03ef  local.sky.clock.plugin/backend/plugin.cjs" | sha256sum -c -
+          gh release upload v1.1.1 local.sky.clock.flexplugin --clobber

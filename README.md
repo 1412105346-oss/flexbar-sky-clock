@@ -21,3 +21,5 @@
 ![同一渲染器的时段示例](scenes.png)
 
 适用于 macOS 12 及以上和 FlexDesigner 2.0.1 及以上。社区作品。
+
+[在 FlexGate 下载 420 宽时钟页面](https://flexgate.enilinx.com/home/page/detail/03262e1cdcc345238c2f57f5f0053c39)
