@@ -1,0 +1,20 @@
+name: Package FlexDesigner plugin
+on:
+  push:
+    paths: ['.github/workflows/release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd local.sky.clock.plugin
+          zip -qr ../local.sky.clock.flexplugin manifest.json backend resources ui
+          cd ..
+          gh release create v1.1.1 local.sky.clock.flexplugin --target "$GITHUB_SHA" --title "v1.1.1" --notes "macOS · 在 FlexDesigner 按键库中导入下方 .flexplugin 文件。安装教程和效果图见仓库首页。"
