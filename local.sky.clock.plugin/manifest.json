@@ -1,0 +1,55 @@
+{
+  "name": "Sky Clock · 昼夜时钟",
+  "uuid": "local.sky.clock",
+  "version": "1.1.1",
+  "author": "dachudahu",
+  "description": "清晨看日出，中午看晴空，晚上看星月。时钟随 Mac 本地时间换景，每分钟更新，轻触可刷新。\n\n适用于 Mac 和 Flexbar。打开 FlexDesigner，在 FlexGate 点击获取，或从仓库 Releases 下载 .flexplugin 并在按键库导入。搜索「昼夜时钟」，拖到首页天气旁，建议把背景宽度设为 420。上传后看小屏，编辑器里可能只显示月亮占位图。\n\n宽屏显示 24 小时时间、中文星期和月/日。缩窄会自动精简内容，想看完整日期就把按键加宽。每天从零点起，在 5、8、11、15、17、19 点切换配色或景象。按本地钟点切换，无需定位或天气服务。时间有偏差时请检查 Mac 时区。\n\n保存配置并上传到设备，使用时保持 FlexDesigner 运行。更多图示和排查方法见仓库说明。",
+  "entry": "backend/plugin.cjs",
+  "sdk": {
+    "version": "1.0.9"
+  },
+  "software": {
+    "minimumVersion": "2.0.1"
+  },
+  "os": [
+    {
+      "platform": "mac",
+      "minimumVersion": "12.0"
+    }
+  ],
+  "device": [
+    {
+      "name": "flexbar",
+      "version": "1.0.0"
+    }
+  ],
+  "keyLibrary": {
+    "title": "Sky Clock · 昼夜时钟",
+    "style": {
+      "icon": "mdi mdi-weather-night"
+    },
+    "children": [
+      {
+        "title": "昼夜时钟",
+        "tip": "24 小时制 · 星期 · 月/日。跟随电脑时间，轻触刷新。",
+        "cid": "local.sky.clock.time",
+        "config": {
+          "keyType": "default",
+          "clickable": true,
+          "platform": [
+            "mac"
+          ]
+        },
+        "style": {
+          "icon": "mdi mdi-weather-night",
+          "width": 240,
+          "bgColor": "#202354",
+          "fgColor": "#FFFFFF"
+        },
+        "data": {}
+      }
+    ]
+  },
+  "local": {},
+  "repo": "https://github.com/1412105346-oss/flexbar-sky-clock.git"
+}
